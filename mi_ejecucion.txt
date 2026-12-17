@@ -1,0 +1,32 @@
+PARTE 4. USO DE UN ENTORNO DE EMULACIÓN DE UN CLÚSTER
+
+1. Script ejecutado:
+01-cola.sbatch
+
+2. Comando utilizado para enviar el trabajo:
+sbatch --parsable 01-cola.sbatch
+
+3. Identificador del trabajo (JobID):
+2
+
+4. Salida obtenida al consultar el estado del trabajo:
+
+JOBID PARTITION NAME USER ST TIME NODES NODELIST(REASON)
+3 docencia cola hpc PD 0:00 1 (Resources)
+2 docencia cola hpc R 0:31 1 aula01
+
+El trabajo 2 estaba ejecutándose (R) y el trabajo 3 estaba pendiente (PD) porque el nodo estaba ocupado. El trabajo 3 se canceló posteriormente.
+
+5. Contenido del fichero de salida (cola-2.out):
+
+Trabajo 2 en codespaces-d402b2
+2026-12-16T21:56:48+00:00
+2026-12-16T21:58:48+00:00
+
+6. Diferencia entre ejecutar un script de Bash y utilizar sbatch:
+
+Al ejecutar un script directamente con Bash, los comandos se ejecutan inmediatamente en la terminal. En cambio, al utilizar sbatch, el script se envía al sistema de gestión de trabajos Slurm, que decide cuándo ejecutarlo según los recursos disponibles y las prioridades de la cola.
+
+7. Ventajas de Slurm en análisis bioinformáticos:
+
+Slurm permite gestionar múltiples trabajos de forma organizada, asignando los recursos computacionales necesarios (CPU, memoria y tiempo de ejecución). Así se aprovechan mejor los recursos del clúster y no es necesario supervisar manualmente cada análisis.
